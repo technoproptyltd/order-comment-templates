@@ -2,7 +2,7 @@
 /**
  * Run with: php tests/template_content_test.php
  */
-require __DIR__ . '/../zc_plugins/OrderCommentTemplates/v1.0.1/admin/includes/classes/TemplateContent.php';
+require __DIR__ . '/../zc_plugins/OrderCommentTemplates/v1.0.2/admin/includes/classes/TemplateContent.php';
 
 use Zencart\Plugins\Admin\OrderCommentTemplates\TemplateContent;
 

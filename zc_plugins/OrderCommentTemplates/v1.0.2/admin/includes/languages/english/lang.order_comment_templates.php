@@ -43,9 +43,11 @@ return [
 
     'ERROR_NAME_REQUIRED' => 'Please enter a name for the template.',
     'ERROR_NAME_TOO_LONG' => 'The name can have at most %d characters.',
+    'ERROR_NAME_INVALID' => 'The name contains characters that cannot be read. Please type it again.',
     'ERROR_LANGUAGE_REQUIRED' => 'Please choose one of the store\'s languages.',
     'ERROR_CONTENT_REQUIRED' => 'Please enter the message.',
     'ERROR_CONTENT_TOO_LONG' => 'The message is too long to be recorded as an order comment.',
+    'ERROR_SORT_ORDER_INVALID' => 'The display order must be a whole number from 0 to %d.',
     'ERROR_NOT_FOUND' => 'That template no longer exists.',
 
     'SUCCESS_SAVED' => 'The template "%s" has been saved.',

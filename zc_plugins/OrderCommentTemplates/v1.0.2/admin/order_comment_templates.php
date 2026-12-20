@@ -14,14 +14,17 @@ $repository = new TemplateRepository($db);
 $languageNames = array_column(zen_get_languages(), 'name', 'id');
 $usesHtmlEditor = $editor_handler !== '';
 
-$action = $_GET['action'] ?? '';
+// A request value can also arrive as an array, which counts as empty here.
+$textFrom = static fn(array $source, string $key): string => is_string($source[$key] ?? null) ? trim($source[$key]) : '';
+
+$action = $textFrom($_GET, 'action');
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST'; // Zen Cart has already checked the security token
 $entry = null;
 
 // -----
 // Everything except "new" works on a template that must still exist.
 //
-$templateId = (int)($_GET['tID'] ?? 0);
+$templateId = (int)$textFrom($_GET, 'tID');
 if (in_array($action, ['edit', 'activate', 'deactivate', 'up', 'down', 'delete'], true) || ($action === 'save' && $templateId > 0)) {
     $entry = $repository->find($templateId);
     if ($entry === null) {
@@ -37,19 +40,20 @@ if ($isPost) {
         case 'save':
             // "title" and "comments" are field names that Zen Cart's request sanitizer already knows, which means
             // that a template is sanitized in exactly the same way as a comment typed on an order.
-            $sortOrder = trim((string)($_POST['sort_order'] ?? ''));
             $entry = [
                 'template_id' => $templateId,
-                'template_name' => trim((string)($_POST['title'] ?? '')),
-                'languages_id' => (int)($_POST['lng_id'] ?? 0),
-                'template_content' => trim(TemplateContent::normaliseLineEndings((string)($_POST['comments'] ?? ''))),
-                'sort_order' => $sortOrder === '' ? '' : (int)$sortOrder,
+                'template_name' => $textFrom($_POST, 'title'),
+                'languages_id' => (int)$textFrom($_POST, 'lng_id'),
+                'template_content' => TemplateContent::normaliseLineEndings($textFrom($_POST, 'comments')),
+                'sort_order' => $textFrom($_POST, 'sort_order'),
                 'status' => (int)isset($_POST['status']),
             ];
 
             $errors = [];
             if ($entry['template_name'] === '') {
                 $errors[] = ERROR_NAME_REQUIRED;
+            } elseif (!mb_check_encoding($entry['template_name'], 'UTF-8')) {
+                $errors[] = ERROR_NAME_INVALID;
             } elseif (mb_strlen($entry['template_name']) > TemplateRepository::NAME_MAX_LENGTH) {
                 $errors[] = sprintf(ERROR_NAME_TOO_LONG, TemplateRepository::NAME_MAX_LENGTH);
             }
@@ -60,6 +64,9 @@ if ($isPost) {
                 $errors[] = ERROR_CONTENT_REQUIRED;
             } elseif (strlen($entry['template_content']) > TemplateRepository::CONTENT_MAX_BYTES) {
                 $errors[] = ERROR_CONTENT_TOO_LONG;
+            }
+            if ($entry['sort_order'] !== '' && (!ctype_digit($entry['sort_order']) || (int)$entry['sort_order'] > TemplateRepository::SORT_ORDER_MAX)) {
+                $errors[] = sprintf(ERROR_SORT_ORDER_INVALID, TemplateRepository::SORT_ORDER_MAX);
             }
 
             if ($errors !== []) {
@@ -75,7 +82,7 @@ if ($isPost) {
                 $entry['template_name'],
                 $entry['template_content'],
                 $entry['status'] === 1,
-                $entry['sort_order'] === '' ? null : $entry['sort_order']
+                $entry['sort_order'] === '' ? null : (int)$entry['sort_order']
             );
             $successMessage = SUCCESS_SAVED;
             break;
@@ -182,7 +189,7 @@ if ($showForm) {
         <div class="form-group">
             <?= zen_draw_label(ENTRY_SORT_ORDER, 'sort_order', 'class="col-sm-3 control-label"') ?>
             <div class="col-sm-9 col-md-6">
-                <input type="number" name="sort_order" id="sort_order" class="form-control" min="0" max="999999" step="1" value="<?= $entry['sort_order'] ?>">
+                <input type="number" name="sort_order" id="sort_order" class="form-control" min="0" max="<?= TemplateRepository::SORT_ORDER_MAX ?>" step="1" value="<?= htmlspecialchars((string)$entry['sort_order'], ENT_QUOTES, CHARSET) ?>">
                 <span class="help-block"><?= ENTRY_SORT_ORDER_HELP ?></span>
             </div>
         </div>

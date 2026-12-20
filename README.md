@@ -25,7 +25,7 @@ It never submits the order form, sends an email or changes an order status. Upda
 ## Install
 
 1. Back up your files and database.
-2. Unzip the download and upload the `zc_plugins/OrderCommentTemplates` folder into your store's existing `zc_plugins` folder. You should end up with `zc_plugins/OrderCommentTemplates/v1.0.1/`.
+2. Unzip the download and upload the `zc_plugins/OrderCommentTemplates` folder into your store's existing `zc_plugins` folder. You should end up with `zc_plugins/OrderCommentTemplates/v1.0.2/`.
 3. In your admin, go to **Modules > Plugin Manager**, select **Order Comment Templates** and then **Install**.
 4. Go to **Configuration > Order Comment Templates** and create your first template.
 
@@ -46,6 +46,7 @@ Anyone who can open an order can insert templates. To let an admin profile manag
 - To format text with buttons, choose an HTML editor in **Configuration > My Store > HTML Editor**.
 - With the plain text editor, a formatted template is inserted with its HTML tags visible. Leave the tags in place: they are shown as formatting in HTML emails.
 - Zen Cart removes HTML tags from the plain text version of an email. Link addresses are lost, and lines made with an HTML editor can run together. This happens to any formatted order comment, with or without this plugin. If your customers receive plain text emails, use the plain text editor and write web addresses out in full.
+- Write email addresses without angle brackets: `sales@example.com`, not `<sales@example.com>`. Zen Cart takes text in angle brackets for an HTML tag, so it is missing from plain text emails and from the order's comment history. The same happens to a comment typed by hand.
 
 ## Upgrade
 
@@ -66,6 +67,10 @@ Copy these two files from `admin/includes/languages/english/` to the same place 
 - `extra_definitions/lang.order_comment_templates_common.php`
 
 Until then, the English text is shown.
+
+## Support
+
+Please ask questions and report problems in the [Order Comment Templates support thread](https://www.zen-cart.com/threads/207575) on the Zen Cart forum.
 
 ## Credits and licence
 

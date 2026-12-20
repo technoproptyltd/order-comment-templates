@@ -16,6 +16,8 @@ class TemplateRepository
     public const NAME_MAX_LENGTH = 128;
     public const CONTENT_MAX_BYTES = 65535;
 
+    public const SORT_ORDER_MAX = 999999;
+
     private const SORT_STEP = 10;
 
     public function __construct(private readonly \queryFactory $db)
@@ -126,7 +128,7 @@ class TemplateRepository
     {
         $result = $this->db->Execute('SELECT MAX(sort_order) AS highest FROM ' . TABLE_ORDER_COMMENT_TEMPLATES . ' WHERE languages_id = ' . $languageId);
 
-        return (int)$result->fields['highest'] + self::SORT_STEP;
+        return min((int)$result->fields['highest'] + self::SORT_STEP, self::SORT_ORDER_MAX);
     }
 
     private function fetchAll(string $sql): array

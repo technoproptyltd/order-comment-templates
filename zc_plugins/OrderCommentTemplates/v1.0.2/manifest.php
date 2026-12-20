@@ -6,7 +6,7 @@
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  */
 return [
-    'pluginVersion' => 'v1.0.1',
+    'pluginVersion' => 'v1.0.2',
     'pluginName' => 'Order Comment Templates',
     'pluginDescription' => 'Create reusable, per-language comments and insert them into the comments field when updating an order. Disable keeps your templates; Uninstall deletes them.',
     'pluginAuthor' => 'Technopro',
