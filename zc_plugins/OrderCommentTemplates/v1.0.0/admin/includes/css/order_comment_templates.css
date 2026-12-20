@@ -1,0 +1,8 @@
+.oct-action {
+    display: inline-block;
+}
+
+.oct-sort-order {
+    display: inline-block;
+    min-width: 3em;
+}
