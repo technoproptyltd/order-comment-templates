@@ -10,7 +10,7 @@ if (!defined('IS_ADMIN_FLAG')) {
 }
 
 return [
-    'BOX_CUSTOMERS_ORDER_COMMENT_TEMPLATES' => 'Order Comment Templates',
+    'BOX_CONFIGURATION_ORDER_COMMENT_TEMPLATES' => 'Order Comment Templates',
 
     // Shown on the order details page. %s is the name of the order's language.
     'ORDER_COMMENT_TEMPLATES_LABEL' => 'Comment Template',

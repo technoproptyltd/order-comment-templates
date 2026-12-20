@@ -13,6 +13,7 @@ use Zencart\PluginSupport\ScriptedInstaller as ScriptedInstallBase;
 
 class ScriptedInstaller extends ScriptedInstallBase
 {
+    /** Unchanged since v1.0.0, when the page was on the Customers menu, because admin profiles refer to it. */
     private const ADMIN_PAGE_KEY = 'customersOrderCommentTemplates';
 
     protected function executeInstall()
@@ -74,9 +75,16 @@ class ScriptedInstaller extends ScriptedInstallBase
 
     private function registerAdminPage(): bool
     {
-        // Registered only when missing, so that permissions given to admin profiles survive an upgrade.
         if (!zen_page_key_exists(self::ADMIN_PAGE_KEY)) {
-            zen_register_admin_page(self::ADMIN_PAGE_KEY, 'BOX_CUSTOMERS_ORDER_COMMENT_TEMPLATES', 'FILENAME_ORDER_COMMENT_TEMPLATES', '', 'customers', 'Y');
+            zen_register_admin_page(self::ADMIN_PAGE_KEY, 'BOX_CONFIGURATION_ORDER_COMMENT_TEMPLATES', 'FILENAME_ORDER_COMMENT_TEMPLATES', '', 'configuration', 'Y');
+        } else {
+            // v1.0.0 used the Customers menu. Updating the entry, instead of registering it again, keeps
+            // the permissions that were given to admin profiles.
+            $this->executeInstallerSql(
+                'UPDATE ' . TABLE_ADMIN_PAGES . "
+                    SET menu_key = 'configuration', language_key = 'BOX_CONFIGURATION_ORDER_COMMENT_TEMPLATES'
+                  WHERE page_key = '" . self::ADMIN_PAGE_KEY . "'"
+            );
         }
 
         return !$this->errorContainer->hasErrors();

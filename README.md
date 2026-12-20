@@ -13,7 +13,7 @@ This is an encapsulated plugin: it is installed from the Plugin Manager and chan
 
 ## What it does
 
-- **Templates page** (Customers > Order Comment Templates): create, edit, activate, deactivate, delete and reorder templates.
+- **Templates page** (Configuration > Order Comment Templates): create, edit, activate, deactivate, delete and reorder templates.
 - **Order page**: choose a template, select **Insert**, and the text is added to the comments. Text that is already there is kept.
 - **Languages**: each template belongs to one language. An order only offers the active templates of its own language. If the order's language is no longer in the store, the default language is used.
 - **Editors**: works with the plain text editor, CKEditor 5 and TinyMCE, as supplied with Zen Cart.
@@ -25,9 +25,9 @@ It never submits the order form, sends an email or changes an order status. Upda
 ## Install
 
 1. Back up your files and database.
-2. Unzip the download and upload the `zc_plugins/OrderCommentTemplates` folder into your store's existing `zc_plugins` folder. You should end up with `zc_plugins/OrderCommentTemplates/v1.0.0/`.
+2. Unzip the download and upload the `zc_plugins/OrderCommentTemplates` folder into your store's existing `zc_plugins` folder. You should end up with `zc_plugins/OrderCommentTemplates/v1.0.1/`.
 3. In your admin, go to **Modules > Plugin Manager**, select **Order Comment Templates** and then **Install**.
-4. Go to **Customers > Order Comment Templates** and create your first template.
+4. Go to **Configuration > Order Comment Templates** and create your first template.
 
 ### Permissions
 
